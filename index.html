@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Divs interativas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: green;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 80px);
+            grid-auto-rows: 80px;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #container div {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container"></div>
+
+    <script>
+        function entrar(event) {
+            event.target.style.backgroundColor = 'black'
+        }
+
+        let container = document.getElementById('container')
+
+        let largura = Math.ceil(window.innerWidth / 80)
+        let altura = Math.ceil(window.innerHeight / 80)
+
+        let quantidade = largura * altura
+
+        for (let i = 1; i <= quantidade; i++) {
+            let div = document.createElement('div')
+            div.id = `div${i}`
+
+            div.addEventListener('mouseenter', entrar)
+
+            container.appendChild(div)
+        }
+    </script>
+
+</body>
+</html>
